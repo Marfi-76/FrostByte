@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrostByte Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">FrostByte <span>Logistics</span></div>
+        <div class="links">
+            <a href="#" class="active">Shop</a>
+            <a href="http://localhost:3003" target="_blank">Monitor</a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <h1>Next Gen Logistics</h1>
+            <p>Order processing at the speed of light. Resilient by design.</p>
+        </header>
+
+        <section class="products-container" id="products">
+            <!-- Product: Laptop -->
+            <div class="product-card">
+                <div class="product-image laptop">💻</div>
+                <div class="product-info">
+                    <h3>Quantum Laptop</h3>
+                    <p class="price">$1,299</p>
+                    <div class="stock-status">
+                        <span class="dot green"></span> In Stock
+                    </div>
+                </div>
+                <button onclick="placeOrder('Laptop')">Order Now</button>
+            </div>
+
+            <!-- Product: Mouse -->
+            <div class="product-card">
+                <div class="product-image mouse">🖱️</div>
+                <div class="product-info">
+                    <h3>Ergo Mouse</h3>
+                    <p class="price">$89</p>
+                    <div class="stock-status">
+                        <span class="dot green"></span> In Stock
+                    </div>
+                </div>
+                <button onclick="placeOrder('Mouse')">Order Now</button>
+            </div>
+
+            <!-- Product: Keyboard -->
+            <div class="product-card">
+                <div class="product-image kb">⌨️</div>
+                <div class="product-info">
+                    <h3>Mech Keyboard</h3>
+                    <p class="price">$149</p>
+                    <div class="stock-status">
+                        <span class="dot green"></span> In Stock
+                    </div>
+                </div>
+                <button onclick="placeOrder('Keyboard')">Order Now</button>
+            </div>
+
+            <!-- Product: Monitor -->
+            <div class="product-card">
+                <div class="product-image monitor">🖥️</div>
+                <div class="product-info">
+                    <h3>4K Monitor</h3>
+                    <p class="price">$399</p>
+                    <div class="stock-status">
+                        <span class="dot green"></span> In Stock
+                    </div>
+                </div>
+                <button onclick="placeOrder('Monitor')">Order Now</button>
+            </div>
+        </section>
+
+        <section class="order-history">
+            <h2>Your Recent Orders</h2>
+            <div id="order-list" class="order-list">
+                <div class="empty-state">No orders placed yet.</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Order placed successfully!</div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

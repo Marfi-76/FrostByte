@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valerix System Monitor</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>System Status Dashboard</h1>
+            <p>Real-time monitoring of FrostByte Logistics Microservices</p>
+        </header>
+
+        <div class="grid">
+            <!-- Order Service Card -->
+            <div class="card" id="card-order">
+                <div class="status-indicator" id="status-order"></div>
+                <h2>Order Service</h2>
+                <div class="metric">
+                    <span class="label">Status:</span>
+                    <span class="value" id="val-order-status">Checking...</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Latency:</span>
+                    <span class="value" id="val-order-latency">- ms</span>
+                </div>
+            </div>
+
+            <!-- Inventory Service Card -->
+            <div class="card" id="card-inventory">
+                <div class="status-indicator" id="status-inventory"></div>
+                <h2>Inventory Service</h2>
+                <div class="metric">
+                    <span class="label">Status:</span>
+                    <span class="value" id="val-inv-status">Checking...</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Latency:</span>
+                    <span class="value" id="val-inv-latency">- ms</span>
+                </div>
+            </div>
+
+            <!-- System Performance Card -->
+            <div class="card" id="card-system">
+                <div class="status-indicator" id="status-system"></div>
+                <h2>Order Response Performance</h2>
+                <p class="subtitle">30s Rolling Average</p>
+                <div class="metric big-metric">
+                    <span class="value" id="val-avg-response">0</span>
+                    <span class="unit">ms</span>
+                </div>
+                <div class="alert-message" id="alert-msg">PERFORMANCE DEGRADED</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateDashboard() {
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    // Update Order Service
+                    const orderStatus = document.getElementById('val-order-status');
+                    const orderLatency = document.getElementById('val-order-latency');
+                    const orderIndicator = document.getElementById('status-order');
+
+                    orderStatus.textContent = data.order.status.toUpperCase();
+                    orderLatency.textContent = `${data.order.latency} ms`;
+                    orderIndicator.className = `status-indicator ${data.order.status === 'up' ? 'green' : 'red'}`;
+
+                    // Update Inventory Service
+                    const invStatus = document.getElementById('val-inv-status');
+                    const invLatency = document.getElementById('val-inv-latency');
+                    const invIndicator = document.getElementById('status-inventory');
+
+                    invStatus.textContent = data.inventory.status.toUpperCase();
+                    invLatency.textContent = `${data.inventory.latency} ms`;
+                    invIndicator.className = `status-indicator ${data.inventory.status === 'up' ? 'green' : 'red'}`;
+
+                    // Update System System
+                    const avgResp = document.getElementById('val-avg-response');
+                    const sysCard = document.getElementById('card-system');
+                    const alertMsg = document.getElementById('alert-msg');
+
+                    avgResp.textContent = Math.round(data.system.avgResponseTime);
+
+                    if (data.system.alert) {
+                        sysCard.classList.add('alert');
+                        alertMsg.style.display = 'block';
+                    } else {
+                        sysCard.classList.remove('alert');
+                        alertMsg.style.display = 'none';
+                    }
+                })
+                .catch(err => console.error('Dashboard fetch error:', err));
+        }
+
+        // Poll every 1 second
+        setInterval(updateDashboard, 1000);
+        updateDashboard();
+    </script>
+</body>
+
+</html>
